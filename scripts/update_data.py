@@ -16,7 +16,7 @@ import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -772,20 +772,44 @@ def load_motogp_event_details(event: dict[str, Any], cat_id: str, round_num: int
         except Exception as exc:
             print(f"[MotoGP] Sprint falló para {event.get('name')}: {exc}", file=sys.stderr)
 
+    date_start_str = (event.get("date_start") or "")[:10]
+    date_end_str = (event.get("date_end") or "")[:10]
+    try:
+        event_end_date = date.fromisoformat(date_end_str) if date_end_str else None
+    except ValueError:
+        event_end_date = None
+
+    # Si la API devuelve sesiones desfasadas respecto a las fechas oficiales del evento
+    # (ej. cambio de fin de semana no reflejado en el endpoint de sesiones), las realineamos.
+    if event_end_date and sessions and not podium:
+        ref_iso = next((s["start"] for s in sessions if s["key"] == "RAC" and s.get("start")), None)
+        if not ref_iso:
+            ref_iso = next((s["start"] for s in reversed(sessions) if s.get("start")), None)
+        ref_dt = parse_iso_dt(ref_iso)
+        if ref_dt is not None:
+            delta_days = (event_end_date - ref_dt.date()).days
+            if abs(delta_days) >= 2:
+                shift = timedelta(days=delta_days)
+                for s in sessions:
+                    s_dt = parse_iso_dt(s.get("start"))
+                    if s_dt is not None:
+                        s["start"] = (s_dt + shift).strftime("%Y-%m-%dT%H:%M:%SZ")
+
     race_start = None
     for s in sessions:
         if s["key"] == "RAC":
             race_start = s["start"]
             break
-    if not race_start and event.get("date_end"):
-        race_start = f"{event['date_end'][:10]}T12:00:00Z"
+    if not race_start and date_end_str:
+        race_start = f"{date_end_str}T12:00:00Z"
 
     now_utc = datetime.now(timezone.utc)
     race_dt = parse_iso_dt(race_start)
+    reached_event_end = event_end_date is None or now_utc.date() >= event_end_date
     is_finished = (
         bool(podium)
-        or event.get("status") == "FINISHED"
-        or (race_dt is not None and (now_utc - race_dt).total_seconds() > 3 * 3600)
+        or (event.get("status") == "FINISHED" and reached_event_end)
+        or (race_dt is not None and reached_event_end and (now_utc - race_dt).total_seconds() > 3 * 3600)
     )
 
     mgp_ev: dict[str, Any] = {
@@ -799,8 +823,8 @@ def load_motogp_event_details(event: dict[str, Any], cat_id: str, round_num: int
         "country": country_name,
         "countryIso": iso,
         "flag": iso_to_flag(iso),
-        "dateStart": (event.get("date_start") or "")[:10],
-        "dateEnd": (event.get("date_end") or "")[:10],
+        "dateStart": date_start_str,
+        "dateEnd": date_end_str,
         "raceStart": race_start,
         "status": "FINISHED" if is_finished else "UPCOMING",
         "sessions": sessions,

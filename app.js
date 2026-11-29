@@ -57,6 +57,8 @@
     teamsInfo: null,
     news: null,
     careerIndex: null,
+    archiveLoadPromise: null,
+    archiveLoadFailed: false,
     raceArchiveCache: new Map(), // `${series}:${year}` -> { status: 'loading'|'ready'|'error', events: [] }
     wikiSummaryCache: new Map(), // key -> { thumb, description, extract, wikibaseItem, url } | null
     wikidataCache: new Map(), // qId -> { deathDate, esWikiTitle } | null
@@ -578,7 +580,11 @@
     };
 
     ["f1", "motogp"].forEach((series) => {
-      const years = getAvailableYears(series);
+      const yearsSet = new Set(getAvailableYears(series));
+      if (series === "motogp") {
+        Object.keys(state.motoClasses?.years || {}).forEach((y) => yearsSet.add(Number(y)));
+      }
+      const years = Array.from(yearsSet).sort((a, b) => b - a);
       years.forEach((yr) => {
         const st = getSeasonStandings(series, yr, "premier");
         const catLabel = series === "f1" ? "F1" : yr >= 2002 ? "MotoGP" : "500cc";
@@ -2008,12 +2014,23 @@
   // -------------------------------------------------------------------------
   // RENDERIZADO: ARCHIVO (TEMPORADAS 1949–2025, PALMARÉS, FICHAS Y COMPARADOR)
   // -------------------------------------------------------------------------
+  function renderArchiveEmptyState() {
+    if (state.archiveLoadPromise) {
+      return `<div class="empty-state">Cargando archivo histórico…</div>`;
+    }
+    return `
+      <div class="empty-state">
+        <p>No se pudo cargar el archivo histórico.</p>
+        <button class="btn-secondary" type="button" data-retry-archive style="margin-top:10px">↻ Reintentar carga</button>
+      </div>`;
+  }
+
   function renderArchivoTemporadas() {
     const series = state.archiveSeries;
     const curYear = getCurrentSeasonYear(series);
     const histYears = getAvailableYears(series).filter((y) => y < curYear);
     if (!histYears.length) {
-      return `<div class="empty-state">Aún no se ha cargado el archivo histórico.</div>`;
+      return renderArchiveEmptyState();
     }
     if (!state.archiveYear || !histYears.includes(Number(state.archiveYear))) {
       state.archiveYear = histYears[0];
@@ -2124,7 +2141,7 @@
     const years = getAvailableYears(series).filter((y) => y < curYear);
 
     if (!years.length) {
-      return `<div class="empty-state">Aún no se ha cargado el archivo histórico.</div>`;
+      return renderArchiveEmptyState();
     }
 
     const useAllMotoClasses = series === "motogp" && state.palmaresMotoScope === "all";
@@ -2993,6 +3010,9 @@
 
   function renderArchivo() {
     clearInterval(state.countdownTimer);
+    if (!hasAllArchiveLoaded() && !state.archiveLoadPromise && !state.archiveLoadFailed) {
+      ensureArchiveDataLoaded({ markFailedOnError: true });
+    }
     let inner = "";
     if (state.archiveSection === "temporadas") inner = renderArchivoTemporadas();
     else if (state.archiveSection === "palmares") inner = renderArchivoPalmares();
@@ -4325,6 +4345,14 @@
       return;
     }
 
+    const retryArchiveBtn = e.target.closest("[data-retry-archive]");
+    if (retryArchiveBtn) {
+      state.archiveLoadFailed = false;
+      ensureArchiveDataLoaded({ force: true, markFailedOnError: true });
+      renderArchivo();
+      return;
+    }
+
     const icsBtn = e.target.closest("[data-download-ics]");
     if (icsBtn) {
       const ev = findEventById(icsBtn.dataset.downloadIcs);
@@ -4332,15 +4360,133 @@
     }
   });
 
+  async function fetchJsonWithRetry(url, { retries = 2, fetchOpts = {} } = {}) {
+    for (let attempt = 0; attempt <= retries; attempt++) {
+      try {
+        const res = await fetch(url, fetchOpts);
+        if (res && res.ok) {
+          return await res.json();
+        }
+      } catch {
+        // reintento automático abajo
+      }
+      if (attempt < retries) {
+        await new Promise((resolve) => setTimeout(resolve, 400 * (attempt + 1)));
+      }
+    }
+    return null;
+  }
+
+  function hasArchiveKeyLoaded(key) {
+    if (key === "history") {
+      return (
+        Object.keys(state.history?.f1 || {}).length > 0 ||
+        Object.keys(state.history?.motogp || {}).length > 0
+      );
+    }
+    if (key === "motoClasses") {
+      return Object.keys(state.motoClasses?.years || {}).length > 0;
+    }
+    if (key === "driversInfo") {
+      return (
+        Object.keys(state.driversInfo?.f1 || {}).length > 0 ||
+        Object.keys(state.driversInfo?.motogp || {}).length > 0
+      );
+    }
+    if (key === "circuitsInfo") {
+      return (
+        Object.keys(state.circuitsInfo?.f1 || {}).length > 0 ||
+        Object.keys(state.circuitsInfo?.motogp || {}).length > 0
+      );
+    }
+    if (key === "teamsMeta") {
+      return (
+        Object.keys(state.teamsMeta?.f1 || {}).length > 0 ||
+        Object.keys(state.teamsMeta?.motogp || {}).length > 0
+      );
+    }
+    if (key === "teamsInfo") {
+      return (state.teamsInfo?.f1?.length || 0) > 0 || (state.teamsInfo?.motogp?.length || 0) > 0;
+    }
+    return false;
+  }
+
+  function hasAllArchiveLoaded() {
+    return (
+      hasArchiveKeyLoaded("history") &&
+      hasArchiveKeyLoaded("motoClasses") &&
+      hasArchiveKeyLoaded("driversInfo") &&
+      hasArchiveKeyLoaded("circuitsInfo") &&
+      hasArchiveKeyLoaded("teamsMeta") &&
+      hasArchiveKeyLoaded("teamsInfo")
+    );
+  }
+
+  function ensureArchiveDataLoaded({ force = false, markFailedOnError = false } = {}) {
+    if (state.archiveLoadPromise) return state.archiveLoadPromise;
+
+    const specs = [
+      { key: "history", path: "./data/history.json", fallback: { f1: {}, motogp: {} } },
+      { key: "motoClasses", path: "./data/moto_classes_history.json", fallback: { years: {} } },
+      { key: "driversInfo", path: "./data/drivers_info.json", fallback: { f1: {}, motogp: {} } },
+      { key: "circuitsInfo", path: "./data/circuits_info.json", fallback: { f1: {}, motogp: {} } },
+      { key: "teamsMeta", path: "./data/teams_meta.json", fallback: { f1: {}, motogp: {} } },
+      { key: "teamsInfo", path: "./data/teams_info.json", fallback: { f1: [], motogp: [] } },
+    ];
+
+    specs.forEach((s) => {
+      if (!state[s.key]) state[s.key] = s.fallback;
+    });
+
+    const missing = force ? specs : specs.filter((s) => !hasArchiveKeyLoaded(s.key));
+    if (!missing.length) {
+      state.archiveLoadFailed = false;
+      return Promise.resolve(true);
+    }
+
+    const bust = force ? `?v=${Date.now()}` : "";
+    const fetchOpts = force ? { cache: "no-store" } : {};
+
+    state.archiveLoadPromise = (async () => {
+      let updatedAny = false;
+      const results = await Promise.all(
+        missing.map((s) => fetchJsonWithRetry(`${s.path}${bust}`, { retries: 2, fetchOpts }))
+      );
+      results.forEach((data, idx) => {
+        if (data) {
+          state[missing[idx].key] = data;
+          updatedAny = true;
+        }
+      });
+
+      const allReady = hasAllArchiveLoaded();
+      state.archiveLoadFailed = markFailedOnError && !allReady;
+      return { updatedAny, allReady };
+    })().finally(() => {
+      state.archiveLoadPromise = null;
+      if (state.motorsport) {
+        buildCareerIndex();
+        if (state.tab === "archivo") renderArchivo();
+      }
+    });
+
+    return state.archiveLoadPromise;
+  }
+
   async function refreshLiveData() {
     if (!refreshBtn) return;
     refreshBtn.classList.add("is-spinning");
     refreshBtn.disabled = true;
     try {
       const bust = `?v=${Date.now()}`;
+      state.archiveLoadFailed = false;
+      const archivePromise = hasAllArchiveLoaded()
+        ? Promise.resolve(null)
+        : ensureArchiveDataLoaded({ force: true, markFailedOnError: true });
       const [msRes, newsRes] = await Promise.all([
         fetch(`./data/motorsport.json${bust}`, { cache: "no-store" }),
         fetch(`./data/news.json${bust}`, { cache: "no-store" }).catch(() => null),
+        archivePromise,
       ]);
       if (msRes.ok) state.motorsport = await msRes.json();
       if (newsRes && newsRes.ok) state.news = await newsRes.json();
@@ -4380,25 +4526,14 @@
 
     try {
       const cacheBust = `?v=${Math.floor(Date.now() / 60000)}`;
-      const [msRes, histRes, motoClassesRes, driversRes, circuitsRes, teamsMetaRes, teamsRes, newsRes] = await Promise.all([
+      const [msRes, newsData] = await Promise.all([
         fetch(`./data/motorsport.json${cacheBust}`),
-        fetch(`./data/history.json${cacheBust}`).catch(() => null),
-        fetch(`./data/moto_classes_history.json${cacheBust}`).catch(() => null),
-        fetch(`./data/drivers_info.json${cacheBust}`).catch(() => null),
-        fetch(`./data/circuits_info.json${cacheBust}`).catch(() => null),
-        fetch(`./data/teams_meta.json${cacheBust}`).catch(() => null),
-        fetch(`./data/teams_info.json${cacheBust}`).catch(() => null),
-        fetch(`./data/news.json${cacheBust}`).catch(() => null),
+        fetchJsonWithRetry(`./data/news.json${cacheBust}`, { retries: 1 }),
+        ensureArchiveDataLoaded({ force: false, markFailedOnError: false }),
       ]);
       if (!msRes.ok) throw new Error("No se encontraron los datos de competición.");
       state.motorsport = await msRes.json();
-      state.history = histRes && histRes.ok ? await histRes.json() : { f1: {}, motogp: {} };
-      state.motoClasses = motoClassesRes && motoClassesRes.ok ? await motoClassesRes.json() : { years: {} };
-      state.driversInfo = driversRes && driversRes.ok ? await driversRes.json() : { f1: {}, motogp: {} };
-      state.circuitsInfo = circuitsRes && circuitsRes.ok ? await circuitsRes.json() : { f1: {}, motogp: {} };
-      state.teamsMeta = teamsMetaRes && teamsMetaRes.ok ? await teamsMetaRes.json() : { f1: {}, motogp: {} };
-      state.teamsInfo = teamsRes && teamsRes.ok ? await teamsRes.json() : { f1: [], motogp: [] };
-      state.news = newsRes && newsRes.ok ? await newsRes.json() : { items: [] };
+      state.news = newsData || { items: [] };
       state.archiveYear = getCurrentSeasonYear(state.archiveSeries) - 1;
       buildCareerIndex();
 

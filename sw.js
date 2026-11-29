@@ -1,4 +1,4 @@
-const CACHE_NAME = "mundomotor-v19";
+const CACHE_NAME = "mundomotor-v20";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -35,14 +35,22 @@ self.addEventListener("fetch", (event) => {
 
   // Datos JSON: siempre intentar red primero para ver lo más reciente, con respaldo offline
   if (url.pathname.includes("/data/")) {
+    const cacheKey = `${url.origin}${url.pathname}`;
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
-          return response;
+          if (response && response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, clone));
+            return response;
+          }
+          return caches.match(cacheKey).then((cached) => cached || response);
         })
-        .catch(() => caches.match(request))
+        .catch(() =>
+          caches
+            .match(cacheKey)
+            .then((cached) => cached || caches.match(request, { ignoreSearch: true }))
+        )
     );
     return;
   }

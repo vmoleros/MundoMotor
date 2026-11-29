@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T15:03:01Z",
+  "updatedAt": "2026-11-29T22:27:53Z",
   "f1": {
     "series": "f1",
     "label": "Fórmula 1",
@@ -9859,7 +9859,7 @@
         "dateStart": "2026-11-27",
         "dateEnd": "2026-11-29",
         "raceStart": "2026-11-29T16:00:00Z",
-        "status": "UPCOMING",
+        "status": "FINISHED",
         "sessions": [
           {
             "key": "FirstPractice",
@@ -9892,8 +9892,338 @@
             "isMain": true
           }
         ],
-        "podium": [],
-        "results": []
+        "podium": [
+          {
+            "position": 1,
+            "driver": "Andrea Kimi Antonelli",
+            "code": "ANT",
+            "team": "Mercedes"
+          },
+          {
+            "position": 2,
+            "driver": "George Russell",
+            "code": "RUS",
+            "team": "Mercedes"
+          },
+          {
+            "position": 3,
+            "driver": "Oscar Piastri",
+            "code": "PIA",
+            "team": "McLaren"
+          }
+        ],
+        "results": [
+          {
+            "position": 1,
+            "positionText": "1",
+            "driver": "Andrea Kimi Antonelli",
+            "code": "ANT",
+            "number": "12",
+            "team": "Mercedes",
+            "grid": 2,
+            "laps": 57,
+            "time": "1:23:58.209",
+            "status": "Meta",
+            "finished": true,
+            "points": 25.0,
+            "fastestLap": true,
+            "fastestLapTime": "1:25.407"
+          },
+          {
+            "position": 2,
+            "positionText": "2",
+            "driver": "George Russell",
+            "code": "RUS",
+            "number": "63",
+            "team": "Mercedes",
+            "grid": 1,
+            "laps": 57,
+            "time": "+31.476",
+            "status": "Meta",
+            "finished": true,
+            "points": 18.0
+          },
+          {
+            "position": 3,
+            "positionText": "3",
+            "driver": "Oscar Piastri",
+            "code": "PIA",
+            "number": "81",
+            "team": "McLaren",
+            "grid": 4,
+            "laps": 57,
+            "time": "+33.017",
+            "status": "Meta",
+            "finished": true,
+            "points": 15.0
+          },
+          {
+            "position": 4,
+            "positionText": "4",
+            "driver": "Max Verstappen",
+            "code": "VER",
+            "number": "3",
+            "team": "Red Bull",
+            "grid": 6,
+            "laps": 57,
+            "time": "+34.254",
+            "status": "Meta",
+            "finished": true,
+            "points": 12.0
+          },
+          {
+            "position": 5,
+            "positionText": "5",
+            "driver": "Lando Norris",
+            "code": "NOR",
+            "number": "1",
+            "team": "McLaren",
+            "grid": 3,
+            "laps": 57,
+            "time": "+39.131",
+            "status": "Meta",
+            "finished": true,
+            "points": 10.0
+          },
+          {
+            "position": 6,
+            "positionText": "6",
+            "driver": "Lewis Hamilton",
+            "code": "HAM",
+            "number": "44",
+            "team": "Ferrari",
+            "grid": 9,
+            "laps": 57,
+            "time": "+57.518",
+            "status": "Meta",
+            "finished": true,
+            "points": 8.0
+          },
+          {
+            "position": 7,
+            "positionText": "7",
+            "driver": "Charles Leclerc",
+            "code": "LEC",
+            "number": "16",
+            "team": "Ferrari",
+            "grid": 7,
+            "laps": 57,
+            "time": "+58.001",
+            "status": "Meta",
+            "finished": true,
+            "points": 6.0
+          },
+          {
+            "position": 8,
+            "positionText": "8",
+            "driver": "Isack Hadjar",
+            "code": "HAD",
+            "number": "6",
+            "team": "Red Bull",
+            "grid": 5,
+            "laps": 57,
+            "time": "+59.323",
+            "status": "Meta",
+            "finished": true,
+            "points": 4.0
+          },
+          {
+            "position": 9,
+            "positionText": "9",
+            "driver": "Liam Lawson",
+            "code": "LAW",
+            "number": "30",
+            "team": "RB F1 Team",
+            "grid": 10,
+            "laps": 56,
+            "time": "+22.479",
+            "status": "Doblado",
+            "finished": true,
+            "points": 2.0
+          },
+          {
+            "position": 10,
+            "positionText": "10",
+            "driver": "Gabriel Bortoleto",
+            "code": "BOR",
+            "number": "5",
+            "team": "Audi",
+            "grid": 13,
+            "laps": 56,
+            "time": "+27.015",
+            "status": "Doblado",
+            "finished": true,
+            "points": 1.0
+          },
+          {
+            "position": 11,
+            "positionText": "11",
+            "driver": "Oliver Bearman",
+            "code": "BEA",
+            "number": "87",
+            "team": "Haas F1 Team",
+            "grid": 11,
+            "laps": 56,
+            "time": "+29.410",
+            "status": "Doblado",
+            "finished": true,
+            "points": 0.0
+          },
+          {
+            "position": 12,
+            "positionText": "12",
+            "driver": "Nico Hülkenberg",
+            "code": "HUL",
+            "number": "27",
+            "team": "Audi",
+            "grid": 15,
+            "laps": 56,
+            "time": "+36.611",
+            "status": "Doblado",
+            "finished": true,
+            "points": 0.0
+          },
+          {
+            "position": 13,
+            "positionText": "13",
+            "driver": "Franco Colapinto",
+            "code": "COL",
+            "number": "43",
+            "team": "Alpine F1 Team",
+            "grid": 14,
+            "laps": 56,
+            "time": "+45.128",
+            "status": "Doblado",
+            "finished": true,
+            "points": 0.0
+          },
+          {
+            "position": 14,
+            "positionText": "14",
+            "driver": "Pierre Gasly",
+            "code": "GAS",
+            "number": "10",
+            "team": "Alpine F1 Team",
+            "grid": 12,
+            "laps": 56,
+            "time": "+46.003",
+            "status": "Doblado",
+            "finished": true,
+            "points": 0.0
+          },
+          {
+            "position": 15,
+            "positionText": "15",
+            "driver": "Carlos Sainz",
+            "code": "SAI",
+            "number": "55",
+            "team": "Williams",
+            "grid": 16,
+            "laps": 56,
+            "time": "+1:18.293",
+            "status": "Doblado",
+            "finished": true,
+            "points": 0.0
+          },
+          {
+            "position": 16,
+            "positionText": "16",
+            "driver": "Rafael Camara",
+            "code": "CAM",
+            "number": "51",
+            "team": "Haas F1 Team",
+            "grid": 18,
+            "laps": 56,
+            "time": "+1:35.662",
+            "status": "Doblado",
+            "finished": true,
+            "points": 0.0
+          },
+          {
+            "position": 17,
+            "positionText": "17",
+            "driver": "Alexander Albon",
+            "code": "ALB",
+            "number": "23",
+            "team": "Williams",
+            "grid": 17,
+            "laps": 55,
+            "time": "+16.844",
+            "status": "Doblado",
+            "finished": true,
+            "points": 0.0
+          },
+          {
+            "position": 18,
+            "positionText": "18",
+            "driver": "Sergio Pérez",
+            "code": "PER",
+            "number": "11",
+            "team": "Cadillac F1 Team",
+            "grid": 22,
+            "laps": 55,
+            "time": "+1:09.861",
+            "status": "Doblado",
+            "finished": true,
+            "points": 0.0
+          },
+          {
+            "position": 19,
+            "positionText": "19",
+            "driver": "Valtteri Bottas",
+            "code": "BOT",
+            "number": "77",
+            "team": "Cadillac F1 Team",
+            "grid": 21,
+            "laps": 54,
+            "time": "+16.321",
+            "status": "Doblado",
+            "finished": true,
+            "points": 0.0
+          },
+          {
+            "position": 20,
+            "positionText": "R",
+            "driver": "Fernando Alonso",
+            "code": "ALO",
+            "number": "14",
+            "team": "Aston Martin",
+            "grid": 19,
+            "laps": 34,
+            "time": "Abandono",
+            "status": "Abandono",
+            "finished": false,
+            "points": 0.0
+          },
+          {
+            "position": 21,
+            "positionText": "R",
+            "driver": "Lance Stroll",
+            "code": "STR",
+            "number": "18",
+            "team": "Aston Martin",
+            "grid": 20,
+            "laps": 25,
+            "time": "Abandono",
+            "status": "Abandono",
+            "finished": false,
+            "points": 0.0
+          },
+          {
+            "position": 22,
+            "positionText": "R",
+            "driver": "Arvid Lindblad",
+            "code": "LIN",
+            "number": "41",
+            "team": "RB F1 Team",
+            "grid": 8,
+            "laps": 12,
+            "time": "Abandono",
+            "status": "Abandono",
+            "finished": false,
+            "points": 0.0
+          }
+        ]
       },
       {
         "id": "f1-2026-23",
@@ -9954,8 +10284,8 @@
           "code": "ANT",
           "number": "12",
           "team": "Mercedes",
-          "points": 402.0,
-          "wins": 9
+          "points": 427.0,
+          "wins": 10
         },
         {
           "position": 2,
@@ -9963,26 +10293,26 @@
           "code": "VER",
           "number": "3",
           "team": "Red Bull",
-          "points": 304.0,
+          "points": 316.0,
           "wins": 4
         },
         {
           "position": 3,
-          "name": "Lewis Hamilton",
-          "code": "HAM",
-          "number": "44",
-          "team": "Ferrari",
-          "points": 267.0,
-          "wins": 1
-        },
-        {
-          "position": 4,
           "name": "George Russell",
           "code": "RUS",
           "number": "63",
           "team": "Mercedes",
-          "points": 264.0,
+          "points": 282.0,
           "wins": 3
+        },
+        {
+          "position": 4,
+          "name": "Lewis Hamilton",
+          "code": "HAM",
+          "number": "44",
+          "team": "Ferrari",
+          "points": 275.0,
+          "wins": 1
         },
         {
           "position": 5,
@@ -9990,7 +10320,7 @@
           "code": "NOR",
           "number": "1",
           "team": "McLaren",
-          "points": 264.0,
+          "points": 274.0,
           "wins": 3
         },
         {
@@ -9999,7 +10329,7 @@
           "code": "LEC",
           "number": "16",
           "team": "Ferrari",
-          "points": 250.0,
+          "points": 256.0,
           "wins": 1
         },
         {
@@ -10008,7 +10338,7 @@
           "code": "PIA",
           "number": "81",
           "team": "McLaren",
-          "points": 167.0,
+          "points": 182.0,
           "wins": 0
         },
         {
@@ -10017,7 +10347,7 @@
           "code": "HAD",
           "number": "6",
           "team": "Red Bull",
-          "points": 122.0,
+          "points": 126.0,
           "wins": 0
         },
         {
@@ -10026,7 +10356,7 @@
           "code": "LAW",
           "number": "30",
           "team": "RB F1 Team",
-          "points": 89.0,
+          "points": 91.0,
           "wins": 0
         },
         {
@@ -10071,7 +10401,7 @@
           "code": "BOR",
           "number": "5",
           "team": "Audi",
-          "points": 14.0,
+          "points": 15.0,
           "wins": 0
         },
         {
@@ -10178,31 +10508,31 @@
         {
           "position": 1,
           "name": "Mercedes",
-          "points": 666.0,
-          "wins": 12
+          "points": 709.0,
+          "wins": 13
         },
         {
           "position": 2,
           "name": "Ferrari",
-          "points": 517.0,
+          "points": 531.0,
           "wins": 2
         },
         {
           "position": 3,
           "name": "Red Bull",
-          "points": 440.0,
+          "points": 456.0,
           "wins": 4
         },
         {
           "position": 4,
           "name": "McLaren",
-          "points": 431.0,
+          "points": 456.0,
           "wins": 3
         },
         {
           "position": 5,
           "name": "RB F1 Team",
-          "points": 114.0,
+          "points": 116.0,
           "wins": 0
         },
         {
@@ -10220,7 +10550,7 @@
         {
           "position": 8,
           "name": "Audi",
-          "points": 28.0,
+          "points": 29.0,
           "wins": 0
         },
         {
@@ -23531,7 +23861,7 @@
         "series": "motogp",
         "round": 22,
         "name": "GP de Valencia",
-        "officialName": "Motul Grand Prix of Valencia",
+        "officialName": "MOTUL GRAND PRIX OF VALENCIA",
         "circuit": "Circuit Ricardo Tormo",
         "locality": "Cheste",
         "country": "España",

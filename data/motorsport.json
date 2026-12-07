@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T21:37:18Z",
+  "updatedAt": "2026-12-07T02:59:18Z",
   "f1": {
     "series": "f1",
     "label": "Fórmula 1",
@@ -10340,20 +10340,6 @@
           {
             "position": 4,
             "positionText": "4",
-            "driver": "Lando Norris",
-            "code": "NOR",
-            "number": "1",
-            "team": "McLaren",
-            "grid": 7,
-            "laps": 58,
-            "time": "+8.790",
-            "status": "Meta",
-            "finished": true,
-            "points": 12.0
-          },
-          {
-            "position": 5,
-            "positionText": "5",
             "driver": "George Russell",
             "code": "RUS",
             "number": "63",
@@ -10361,6 +10347,20 @@
             "grid": 3,
             "laps": 58,
             "time": "+9.533",
+            "status": "Meta",
+            "finished": true,
+            "points": 12.0
+          },
+          {
+            "position": 5,
+            "positionText": "5",
+            "driver": "Lando Norris",
+            "code": "NOR",
+            "number": "1",
+            "team": "McLaren",
+            "grid": 7,
+            "laps": 58,
+            "time": "+13.790",
             "status": "Meta",
             "finished": true,
             "points": 10.0
@@ -10632,7 +10632,7 @@
           "code": "RUS",
           "number": "63",
           "team": "Mercedes",
-          "points": 292.0,
+          "points": 294.0,
           "wins": 3
         },
         {
@@ -10641,7 +10641,7 @@
           "code": "NOR",
           "number": "1",
           "team": "McLaren",
-          "points": 286.0,
+          "points": 284.0,
           "wins": 3
         },
         {
@@ -10838,7 +10838,7 @@
         {
           "position": 1,
           "name": "Mercedes",
-          "points": 734.0,
+          "points": 736.0,
           "wins": 13
         },
         {
@@ -10849,15 +10849,15 @@
         },
         {
           "position": 3,
-          "name": "McLaren",
-          "points": 486.0,
-          "wins": 3
-        },
-        {
-          "position": 4,
           "name": "Red Bull",
           "points": 485.0,
           "wins": 5
+        },
+        {
+          "position": 4,
+          "name": "McLaren",
+          "points": 484.0,
+          "wins": 3
         },
         {
           "position": 5,

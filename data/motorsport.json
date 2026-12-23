@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T00:09:24Z",
+  "updatedAt": "2026-12-23T08:19:29Z",
   "f1": {
     "series": "f1",
     "label": "Fórmula 1",
@@ -3052,7 +3052,7 @@
             "code": "BOR",
             "number": "5",
             "team": "Audi",
-            "grid": 16,
+            "grid": 23,
             "laps": 78,
             "time": "+42.748",
             "status": "Meta",
@@ -4290,7 +4290,7 @@
             "code": "ALO",
             "number": "14",
             "team": "Aston Martin",
-            "grid": 21,
+            "grid": 23,
             "laps": 51,
             "time": "+4.980",
             "status": "Doblado",
@@ -9722,7 +9722,7 @@
             "code": "LAW",
             "number": "30",
             "team": "RB F1 Team",
-            "grid": 7,
+            "grid": 23,
             "laps": 50,
             "time": "+36.588",
             "status": "Meta",
